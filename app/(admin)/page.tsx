@@ -2,6 +2,7 @@ import { requireSuperadmin } from "@/lib/supabase/server";
 import { loadEverything, signImageUrls } from "@/lib/data";
 import { computeDashboard, type CaptionStat } from "@/lib/stats";
 import BarChart from "./bar-chart";
+import CountUp from "./count-up";
 
 export default async function DashboardPage() {
   const { supabase } = await requireSuperadmin();
@@ -156,9 +157,11 @@ function Card({ children }: { children: React.ReactNode }) {
 
 function Tile({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
+    <div className="animate-rise-in rounded-xl border border-gray-200 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
       <p className="text-xs text-gray-500">{label}</p>
-      <p className="text-2xl font-bold">{value.toLocaleString()}</p>
+      <p className="text-2xl font-bold tabular-nums">
+        <CountUp value={value} />
+      </p>
     </div>
   );
 }
